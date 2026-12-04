@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Page not found — Elanda Kitchen.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elanda Kitchen">
+<meta property="og:title" content="Page Not Found — Elanda Kitchen">
+<meta property="og:description" content="Page not found — Elanda Kitchen.">
+<meta property="og:image" content="images/icon-256.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap">
+<noscript><style>.fade-up,.fade-left,.fade-right{opacity:1!important;transform:none!important}</style></noscript>
+
+<title>Page Not Found — Elanda Kitchen</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── ABOUT PAGE ── */
+.story-section { padding: 9rem 0; background: var(--ivory); }
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9rem;
+  align-items: start;
+}
+.story-left .display { font-size: clamp(2.2rem, 3.5vw, 3.5rem); margin-bottom: 2rem; }
+.story-left .body-text { margin-bottom: 1.4rem; }
+.story-pull {
+  border-left: 3px solid var(--terracotta);
+  padding-left: 2rem;
+  margin: 3rem 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--charcoal);
+  line-height: 1.6;
+}
+.story-img-col { position: sticky; top: 120px; }
+.story-img-main {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  margin-bottom: 1rem;
+}
+.story-img-caption {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* TIMELINE */
+.timeline-section {
+  background: var(--cream);
+  padding: 9rem 0;
+}
+.timeline-header { text-align: center; margin-bottom: 5rem; }
+.timeline-header .display { font-size: clamp(2rem, 3vw, 3rem); }
+.timeline {
+  position: relative;
+  max-width: 750px;
+  margin: 0 auto;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  margin-bottom: 4rem;
+  align-items: start;
+}
+.timeline-item:nth-child(odd) .timeline-content { grid-column: 1; text-align: right; }
+.timeline-item:nth-child(odd) .timeline-dot { grid-column: 2; }
+.timeline-item:nth-child(odd) .timeline-empty { grid-column: 3; }
+.timeline-item:nth-child(even) .timeline-empty { grid-column: 1; }
+.timeline-item:nth-child(even) .timeline-dot { grid-column: 2; }
+.timeline-item:nth-child(even) .timeline-content { grid-column: 3; }
+.timeline-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.timeline-dot-inner {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.8rem;
+  color: var(--ivory);
+  flex-shrink: 0;
+}
+.timeline-year {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.timeline-content { padding: 0 2rem; }
+.timeline-event-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 0.5rem;
+}
+.timeline-event-text {
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.timeline-empty {}
+
+/* TEAM */
+.team-section {
+  background: var(--ivory);
+  padding: 9rem 0;
+}
+.team-header { text-align: center; margin-bottom: 5rem; }
+.team-header .display { font-size: clamp(2rem, 3vw, 3rem); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.team-card {}
+.team-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 1.5rem;
+  
+}
+
+.team-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  margin-bottom: 0.3rem;
+}
+.team-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.8rem;
+}
+.team-bio {
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* VALUES */
+.values-section {
+  background: var(--charcoal);
+  padding: 9rem 0;
+}
+.values-header { text-align: center; margin-bottom: 5rem; }
+.values-header .display { font-size: clamp(2rem, 3vw, 3rem); }
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.value-card {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.value-card:last-child { border-right: none; }
+.value-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: rgba(204,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #ff4d4d;
+}
+.value-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--ivory);
+  margin-bottom: 0.8rem;
+}
+.value-text {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.62);
+}
+
+/* ── TABLET ── */
+@media (max-width: 1024px) {
+  .story-section { padding: 6rem 0; }
+  .story-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .story-img-col { position: static; }
+  .story-img-main { aspect-ratio: 16/9; width: 100%; }
+
+  .timeline-section { padding: 6rem 0; }
+  .timeline::before { left: 20px; transform: none; }
+  .timeline-item { grid-template-columns: 44px 1fr; gap: 0; }
+  .timeline-item:nth-child(odd) .timeline-content,
+  .timeline-item:nth-child(even) .timeline-content { grid-column: 2; text-align: left; padding: 0 0 0 1.5rem; }
+  .timeline-item:nth-child(odd) .timeline-dot,
+  .timeline-item:nth-child(even) .timeline-dot { grid-column: 1; }
+  .timeline-item:nth-child(odd) .timeline-empty,
+  .timeline-item:nth-child(even) .timeline-empty { display: none; }
+  .timeline-dot-inner { width: 36px; height: 36px; font-size: 0.75rem; }
+
+  .team-section { padding: 6rem 0; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .values-section { padding: 6rem 0; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .value-card { border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .values-grid .value-card:nth-child(2n) { border-right: none; }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 640px) {
+  .story-section { padding: 4.5rem 0; }
+  .story-grid { gap: 2.5rem; }
+  .story-img-main { aspect-ratio: 4/3; }
+  .story-pull { font-size: 1.1rem; padding-left: 1.2rem; margin: 2rem 0; }
+
+  .timeline-section { padding: 4.5rem 0; }
+  .timeline { padding: 0 0 0 0.5rem; }
+  .timeline-event-title { font-size: 1rem; }
+  .timeline-item { margin-bottom: 3rem; }
+
+  .team-section { padding: 4.5rem 0; }
+  .team-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .team-photo { aspect-ratio: 4/5; }
+
+  .values-section { padding: 4.5rem 0; }
+  .values-grid { grid-template-columns: 1fr; }
+  .value-card { border-right: none; padding: 2.5rem 2rem; }
+  .values-grid .value-card:nth-child(2n) { border-right: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="dark-nav">
+  <a href="index.html" class="nav-logo" aria-label="Elanda Kitchen home"><img src="images/logo-light.png" alt="Elanda Kitchen" width="130" height="52" style="height:44px;width:auto;display:block;"></a>
+  <ul class="nav-center">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Request a Quote</a>
+  <div class="nav-hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <button class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600&q=80')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="label light" style="margin-bottom:1rem">404</div>
+    <h1 class="display" style="font-size:clamp(2.8rem,5vw,5rem);color:var(--ivory)">Page not <em>found</em></h1>
+  </div>
+</div>
+<section class="legal-section"><div class="container"><div class="legal"><p>The page you are looking for does not exist or has moved.</p>
+<p><a class="btn btn-terra" href="index.html">Back to home</a> &nbsp; <a class="btn btn-outline-light" href="menu.html" style="color:#000;border-color:#000">View the menu</a></p></div></div></section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><a href="index.html" aria-label="Elanda Kitchen home"><img src="images/logo-light.png" alt="Elanda Kitchen" width="160" height="64" style="height:56px;width:auto;display:block;opacity:0.9;margin-bottom:1rem;" loading="lazy"></a></div>
+        <p class="footer-tagline">Bulk meals, event catering, and weekly programs — crafted from scratch for people who expect more.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/elandakitchen" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://facebook.com/elandakitchen" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://wa.me/2348116599943" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Pages</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#bulk">Bulk Meal Production</a></li>
+          <li><a href="services.html#catering">Event Catering</a></li>
+          <li><a href="services.html#weekly">Weekly Meal Programs</a></li>
+          <li><a href="menu.html#customize">Custom Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+2348116599943">0811 659 9943</a></li>
+          <li><a href="https://wa.me/2348116599943" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a href="mailto:elanderkitchen@gmail.com">elanderkitchen@gmail.com</a></li>
+          <li><span class="footer-static">Lagos, Nigeria</span></li>
+          <li><span class="footer-static">Mon–Fri 7am–6pm · Sat by appointment</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Elanda Kitchen. All rights reserved.</span>
+      <span class="footer-copy"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Delivery</a> &nbsp;·&nbsp; Licensed Commercial Kitchen</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2348116599943" target="_blank" rel="noopener" class="wa-float" aria-label="Order on WhatsApp">
+  <div class="wa-float-ring"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>

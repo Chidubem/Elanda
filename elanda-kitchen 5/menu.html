@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Elanda Kitchen menu: Nigerian soups, stews, rice dishes and desserts in 2.5L, 3L and 5L pots. Prices in naira — order on WhatsApp.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elanda Kitchen">
+<meta property="og:title" content="Menu &mdash; Elanda Kitchen">
+<meta property="og:description" content="Elanda Kitchen menu: Nigerian soups, stews, rice dishes and desserts in 2.5L, 3L and 5L pots. Prices in naira — order on WhatsApp.">
+<meta property="og:image" content="images/icon-256.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap">
+<noscript><style>.fade-up,.fade-left,.fade-right{opacity:1!important;transform:none!important}</style></noscript>
+
+<title>Menu &mdash; Elanda Kitchen</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ═══ MENU PAGE ═══ */
+.filter-bar {
+  position: sticky; top: 0; z-index: 90;
+  background: var(--charcoal);
+  display: flex; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 0 5rem;
+}
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0; padding: 1.1rem 1.8rem;
+  font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: rgba(255,255,255,0.65); background: transparent; border: none;
+  border-bottom: 2px solid transparent; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s; white-space: nowrap;
+}
+.filter-btn:hover { color: rgba(255,255,255,0.75); }
+.filter-btn.active { color: var(--ivory); border-bottom-color: var(--terracotta); }
+
+.menu-note {
+  background: var(--cream); border-bottom: 1px solid var(--border);
+  padding: 1.2rem 5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.menu-note p { font-size: 0.8rem; font-weight: 300; color: var(--muted); line-height: 1.5; }
+.menu-note strong { color: var(--charcoal); font-weight: 500; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: #cc0000; color: white; text-decoration: none;
+  padding: 0.65rem 1.4rem; font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase; flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+}
+.wa-btn:hover { background: #8b0000; transform: translateY(-1px); }
+.wa-btn svg { width: 15px; height: 15px; fill: white; }
+
+.cat-panel { display: none; }
+.cat-panel.active { display: block; }
+
+.cat-intro {
+  background: var(--ivory); padding: 4rem 5rem 3rem;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.cat-intro-text h2 {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,3vw,2.6rem);
+  font-weight: 400; color: var(--charcoal); line-height: 1.15;
+}
+.cat-intro-text h2 em { font-style: italic; color: var(--terracotta); }
+.cat-intro-text .label { margin-bottom: 0.8rem; }
+.cat-intro-desc { font-size: 0.88rem; font-weight: 300; line-height: 1.75; color: var(--muted); max-width: 340px; }
+
+/* ── SIDEBAR — vertical list ── */
+.menu-layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  background: var(--ivory);
+  align-items: start;
+}
+.menu-sidebar {
+  background: var(--cream);
+  border-right: 1px solid var(--border);
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 104px;
+  height: fit-content;
+  align-self: start;
+}
+.sidebar-label {
+  font-size: 0.6rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--muted); padding: 0 1.5rem; margin-bottom: 0.8rem; display: block;
+}
+.sidebar-link {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.sidebar-link:hover { color: var(--charcoal); background: var(--paper); }
+.sidebar-link.current { color: var(--terracotta); border-left-color: var(--terracotta); font-weight: 400; background: var(--paper); }
+.menu-content { padding: 0; min-width: 0; }
+
+.subsection { padding: 0 4rem; border-bottom: 1px solid var(--border); scroll-margin-top: 200px; }
+.subsection:last-child { border-bottom: none; }
+.subsection-head {
+  display: flex; align-items: center;
+  padding: 2.5rem 0 1.2rem; border-bottom: 2px solid var(--charcoal); gap: 0;
+}
+.subsection-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 400; color: var(--charcoal); flex: 1; }
+.size-headers { display: flex; gap: 0; flex-shrink: 0; }
+.size-headers span {
+  width: 110px; text-align: right;
+  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+}
+/* spacer matching .row-order width so headers align with prices */
+.size-headers::after { content: ''; display: block; width: 80px; flex-shrink: 0; }
+
+/* ── CUSTOMIZE PANEL ── */
+.customize-body {
+  background: var(--ivory);
+  padding: 5rem;
+  display: flex;
+  justify-content: center;
+}
+.customize-form-wrap {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+.cform-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+.cform-full { grid-column: 1 / -1; }
+.cform-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.cform-label {
+  font-size: 0.67rem; font-weight: 500; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--muted);
+}
+.cform-input, .cform-select, .cform-textarea {
+  border: 1px solid var(--border); background: var(--cream);
+  padding: 0.95rem 1.2rem;
+  font-family: 'Jost', sans-serif; font-size: 0.95rem; font-weight: 300;
+  color: var(--charcoal); outline: none;
+  transition: border-color 0.25s; width: 100%; -webkit-appearance: none;
+}
+.cform-input::placeholder, .cform-textarea::placeholder { color: rgba(0,0,0,0.35); }
+.cform-input:focus, .cform-select:focus, .cform-textarea:focus { border-color: var(--terracotta); }
+.cform-textarea { height: 120px; resize: vertical; }
+.cform-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a7265' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.2rem center; padding-right: 3rem; }
+.cform-preview-wrap { border: 1px solid var(--border); background: var(--cream); }
+.cform-preview-label {
+  font-size: 0.62rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--muted); padding: 0.9rem 1.4rem; border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+.cform-preview {
+  padding: 1.4rem; font-size: 0.92rem; font-weight: 300; color: var(--charcoal);
+  line-height: 1.8; min-height: 80px; white-space: pre-wrap;
+}
+.cform-preview.has-content { color: var(--charcoal); }
+.cform-preview.empty { color: var(--muted); font-style: italic; }
+.cform-submit {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: #cc0000; color: white; border: none; cursor: pointer;
+  padding: 1.1rem 2.8rem;
+  font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  transition: background 0.25s, transform 0.15s;
+  text-decoration: none; align-self: flex-start;
+}
+.cform-submit:hover { background: #8b0000; transform: translateY(-1px); }
+.cform-submit svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+
+.menu-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.15rem 0; border-bottom: 1px solid var(--border-light);
+  text-decoration: none; gap: 1rem; cursor: pointer;
+  transition: background 0.18s, padding-left 0.18s, padding-right 0.18s;
+}
+.menu-row:last-child { border-bottom: none; }
+.menu-row:hover { background: var(--cream); padding-left: 1rem; padding-right: 1rem; margin-left: -1rem; margin-right: -1rem; }
+.row-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--charcoal); flex: 1; transition: color 0.18s; }
+.menu-row:hover .row-name { color: var(--terracotta); }
+.row-prices { display: flex; gap: 0; flex-shrink: 0; }
+.row-price { width: 110px; text-align: right; font-size: 0.88rem; font-weight: 500; color: var(--charcoal); transition: color 0.18s; }
+.menu-row:hover .row-price { color: var(--terracotta); }
+.row-order {
+  font-size: 0.67rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); opacity: 0; transition: opacity 0.2s;
+  white-space: nowrap; display: flex; align-items: center; gap: 0.4rem;
+  width: 80px; justify-content: flex-end;
+}
+.row-arrow { display: inline-block; transition: transform 0.2s; }
+.menu-row:hover .row-order { opacity: 1; }
+.menu-row:hover .row-arrow { transform: translateX(4px); }
+
+.dishes-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border);
+}
+.dish-card {
+  background: var(--ivory); padding: 2.5rem 2.5rem 2.2rem;
+  text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem;
+  position: relative; overflow: hidden; transition: background 0.22s;
+}
+.dish-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--terracotta); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.dish-card:hover { background: var(--cream); }
+.dish-card:hover::after { transform: scaleX(1); }
+.dish-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; color: var(--charcoal); transition: color 0.2s; }
+.dish-card:hover .dish-name { color: var(--terracotta); }
+.dish-tag { font-size: 0.62rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.dish-wa {
+  width: 32px; height: 32px; background: #cc0000; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; bottom: 1.8rem; right: 1.8rem;
+  opacity: 0; transform: scale(0.7); transition: opacity 0.22s, transform 0.22s;
+}
+.dish-wa svg { width: 14px; height: 14px; fill: white; }
+.dish-card:hover .dish-wa { opacity: 1; transform: scale(1); }
+
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+  width: 56px; height: 56px; background: #cc0000; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; box-shadow: 0 4px 18px rgba(204,0,0,0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-float svg { width: 26px; height: 26px; fill: white; }
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 26px rgba(204,0,0,0.3); }
+.wa-float-ring {
+  position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid rgba(204,0,0,0.2);
+  animation: ring-pulse 2.4s ease infinite;
+}
+@keyframes ring-pulse {
+  0%,100% { transform: scale(1); opacity: 0.6; }
+  60% { transform: scale(1.22); opacity: 0; }
+}
+
+.gallery-section { background: var(--dark); padding: 7rem 0; }
+.gallery-header { padding: 0 5rem; margin-bottom: 3rem; }
+.gallery-header .display { font-size: clamp(1.8rem,3vw,2.8rem); }
+.gallery-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 280px 280px; gap: 4px; padding: 0 5rem;
+}
+.g-cell { overflow: hidden; background: var(--charcoal); position: relative; }
+.g-cell:first-child { grid-row: 1 / span 2; }
+.g-cell img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.7s ease, opacity 0.4s; opacity:0.7; }
+.g-cell:hover img { transform: scale(1.05); opacity: 0.9; }
+.g-label {
+  position:absolute; bottom:1.2rem; left:1.2rem;
+  font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(255,255,255,0.6); background:rgba(0,0,0,0.65);
+  padding:0.3rem 0.75rem; backdrop-filter:blur(6px);
+}
+
+@media (max-width: 1024px) {
+  .filter-bar { padding: 0 2rem; }
+  .menu-note { padding: 1rem 2rem; }
+  .cat-intro { padding: 3rem 2rem 2.5rem; flex-direction: column; align-items: flex-start; }
+  .menu-layout { grid-template-columns: 160px 1fr; }
+  .menu-sidebar { top: 90px; }
+  .subsection { padding: 0 2rem; }
+  .size-headers span, .row-price { width: 82px; }
+  .dishes-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { padding: 0 2rem; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .g-cell:first-child { grid-row: auto; }
+  .g-cell { height: 220px; }
+  .gallery-header { padding: 0 2rem; }
+  .customize-body { padding: 3rem 2rem; }
+  .cform-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .filter-bar { padding: 0 0.5rem; }
+  .filter-btn { padding: 1rem 1.1rem; font-size: 0.64rem; }
+  .menu-note { padding: 1rem 1.25rem; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+  .cat-intro { padding: 2.5rem 1.25rem 2rem; }
+  .menu-layout { display: block; }
+  .menu-sidebar { display: none; }
+  .subsection { padding: 0 1.25rem; }
+  .subsection-title { font-size: 1.1rem; }
+  .size-headers span { width: 68px; font-size: 0.56rem; }
+  .row-price { width: 68px; font-size: 0.82rem; }
+  .row-order { display: none; }
+  .dishes-grid { grid-template-columns: 1fr; background: transparent; gap: 1px; }
+  .dish-card { padding: 1.8rem 1.25rem 1.5rem; }
+  .gallery-grid { grid-template-columns: 1fr; padding: 0 1.25rem; }
+  .g-cell { height: 200px; }
+  .gallery-header { padding: 0 1.25rem; }
+  .wa-float { bottom: 1rem; right: 1rem; width: 50px; height: 50px; }
+  .customize-body { padding: 3rem 1.25rem; }
+  .cform-grid { grid-template-columns: 1fr; }
+  .cform-submit { width: 100%; justify-content: center; }
+}
+.menu-note p a { color: var(--terracotta); text-decoration: underline; text-underline-offset: 3px; }
+.menu-note p a:hover { color: #8b0000; }
+@media (max-width: 768px) {
+  /* title on its own line; size labels sit directly above the price columns */
+  .subsection-head { flex-wrap: wrap; padding: 2rem 0 0.9rem; }
+  .subsection-title { flex: 1 1 100%; margin-bottom: 0.9rem; }
+  .size-headers { margin-left: auto; }
+  .size-headers::after { display: none; }
+  .menu-row { gap: 0.6rem; }
+  .row-name { min-width: 0; }
+}
+@media (min-width: 1025px) {
+  .dish-card:nth-child(3n+1) { padding-left: 5rem; }
+  .dish-card:nth-child(3n) { padding-right: 5rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="dark-nav">
+  <a href="index.html" class="nav-logo" aria-label="Elanda Kitchen home"><img src="images/logo-light.png" alt="Elanda Kitchen" width="130" height="52" style="height:44px;width:auto;display:block;"></a>
+  <ul class="nav-center">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Request a Quote</a>
+  <div class="nav-hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-overlay"></div>
+<div class="nav-drawer" id="nav-drawer">
+  <button class="nav-drawer-close" aria-label="Close menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="menu.html">Menu</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<main id="main">
+<div class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=70');"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="label light" style="margin-bottom:1rem">Taste the Tradition</div>
+    <h1 class="display" style="font-size:clamp(2.8rem,5vw,5rem);color:var(--ivory)">Our <em>Menu</em></h1>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-cat="dishes">Dishes</button>
+  <button class="filter-btn" data-cat="soups">Soups</button>
+  <button class="filter-btn" data-cat="stew">Stew &amp; Sauces</button>
+  <button class="filter-btn" data-cat="rice">Rice</button>
+  <button class="filter-btn" data-cat="desserts">Desserts &amp; Snacks</button>
+  <button class="filter-btn" data-cat="customize">&#9998; Customise Order</button>
+</div>
+
+<div class="menu-note">
+  <p><strong>Click any item to order on WhatsApp.</strong> Extra protein, stock fish, dry fish and basmati rice are priced on request. Prices may change within 24 hrs. Tell us about any allergies when you order. <a href="terms.html">Order &amp; delivery terms</a></p>
+  <a href="https://wa.me/2348116599943" target="_blank" class="wa-btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg> Order Now</a>
+</div>
+
+<!-- DISHES -->
+<div class="cat-panel active" data-panel="dishes">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Our Dishes</div>
+      <h2>Fresh meals, <em>made to order.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Tap any dish to open WhatsApp and order. Items marked &ldquo;price on request&rdquo; are priced when you message us, before you pay.</p>
+  </div>
+  <div class="dishes-grid"><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice" target="_blank" class="dish-card"><span class="dish-name">Jollof Rice</span><span class="dish-tag">From &#8358;45,000 (2.5L) &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>
+<a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice" target="_blank" class="dish-card"><span class="dish-name">Fried Rice</span><span class="dish-tag">From &#8358;45,000 (2.5L) &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>
+<a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Local%20Rice" target="_blank" class="dish-card"><span class="dish-name">Local Rice</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>
+<a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Plantain%20Porridge" target="_blank" class="dish-card"><span class="dish-name">Plantain Porridge</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>
+<a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Yam%20Porridge" target="_blank" class="dish-card"><span class="dish-name">Yam Porridge</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>
+<a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Pasta" target="_blank" class="dish-card"><span class="dish-name">Jollof Pasta</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Native%20Pasta" target="_blank" class="dish-card"><span class="dish-name">Native Pasta</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Asun%20Rice" target="_blank" class="dish-card"><span class="dish-name">Asun Rice</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Native%20Coconut%20Rice" target="_blank" class="dish-card"><span class="dish-name">Native Coconut Rice</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a></div>
+</div>
+
+<!-- SOUPS -->
+<div class="cat-panel" data-panel="soups">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Nigerian Soups</div>
+      <h2>Rich, slow-cooked <em>soups.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Available in 2.5, 3 and 5 litre portions. Click any row to order on WhatsApp. Need swallow, sides or drinks with your soup? Ask us when you order.</p>
+  </div>
+  <div class="menu-layout">
+    <nav class="menu-sidebar">
+      <span class="sidebar-label">Jump to</span>
+      <a href="#afang" class="sidebar-link current">Afang / Edikikong</a>
+      <a href="#egusi" class="sidebar-link">Egusi Soup</a>
+      <a href="#oha" class="sidebar-link">Oha / Bitterleaf</a>
+      <a href="#pepper" class="sidebar-link">Pepper Soup</a>
+      <a href="#nsala" class="sidebar-link">Nsala (White)</a>
+      <a href="#okro" class="sidebar-link">Okro Soup</a>
+    </nav>
+    <div class="menu-content"><div class="subsection" id="afang"><div class="subsection-head"><h3 class="subsection-title">Afang / Edikikong</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Afang%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;42,500</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Afang%20Soup%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;42,500</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Afang%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;52,000</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Afang%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;54,000</span><span class="row-price">&#8358;69,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Afang%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;59,500</span><span class="row-price">&#8358;75,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="egusi"><div class="subsection-head"><h3 class="subsection-title">Egusi Soup</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Egusi%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;42,000</span><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Egusi%20Soup%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;42,000</span><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Egusi%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;44,000</span><span class="row-price">&#8358;51,000</span><span class="row-price">&#8358;62,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Egusi%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;46,000</span><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Egusi%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="oha"><div class="subsection-head"><h3 class="subsection-title">Oha / Bitterleaf Soup</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Oha%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;44,500</span><span class="row-price">&#8358;49,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Oha%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Oha%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Oha%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;58,500</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Oha%20Soup%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;44,000</span><span class="row-price">&#8358;48,500</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="pepper"><div class="subsection-head"><h3 class="subsection-title">Pepper Soup</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;52,000</span><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;51,500</span><span class="row-price">&#8358;57,000</span><span class="row-price">&#8358;78,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;35,000</span><span class="row-price">&#8358;43,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Pepper%20Soup%20-%20Catfish" target="_blank" class="menu-row"><span class="row-name">Catfish</span><span class="row-prices"><span class="row-price">&#8358;53,000</span><span class="row-price">&#8358;60,000</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="nsala"><div class="subsection-head"><h3 class="subsection-title">Nsala (White Soup)</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;46,000</span><span class="row-price">&#8358;55,500</span><span class="row-price">&#8358;65,500</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;53,000</span><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;67,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;53,500</span><span class="row-price">&#8358;58,500</span><span class="row-price">&#8358;67,500</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;54,000</span><span class="row-price">&#8358;58,500</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Nsala%20Soup%20-%20Catfish" target="_blank" class="menu-row"><span class="row-name">Catfish</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;59,000</span><span class="row-price">&#8358;69,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="okro"><div class="subsection-head"><h3 class="subsection-title">Okro Soup</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;42,000</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Goatmeat" target="_blank" class="menu-row"><span class="row-name">Goatmeat</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;53,000</span><span class="row-price">&#8358;63,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;53,000</span><span class="row-price">&#8358;63,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Catfish" target="_blank" class="menu-row"><span class="row-name">Catfish</span><span class="row-prices"><span class="row-price">&#8358;52,000</span><span class="row-price">&#8358;59,500</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Okro%20Soup%20-%20Seafood" target="_blank" class="menu-row"><span class="row-name">Seafood</span><span class="row-prices"><span class="row-price">&#8358;54,500</span><span class="row-price">&#8358;65,000</span><span class="row-price">&#8358;75,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div></div>
+  </div>
+</div>
+
+<!-- STEW -->
+<div class="cat-panel" data-panel="stew">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Stew &amp; Sauces</div>
+      <h2>Bold stews, <em>every protein.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Available in 2.5, 3 and 5 litre portions. Click any row to order on WhatsApp.</p>
+  </div>
+  <div class="menu-layout">
+    <nav class="menu-sidebar">
+      <span class="sidebar-label">Jump to</span>
+      <a href="#stew" class="sidebar-link current">Stew</a>
+    </nav>
+    <div class="menu-content"><div class="subsection" id="stew"><div class="subsection-head"><h3 class="subsection-title">Stew</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Stew%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;70,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Stew%20-%20Assorted" target="_blank" class="menu-row"><span class="row-name">Assorted</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;57,000</span><span class="row-price">&#8358;72,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Stew%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;60,000</span><span class="row-price">&#8358;75,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Stew%20-%20Croaker" target="_blank" class="menu-row"><span class="row-name">Croaker</span><span class="row-prices"><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;65,000</span><span class="row-price">&#8358;75,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Stew%20-%20Catfish" target="_blank" class="menu-row"><span class="row-name">Catfish</span><span class="row-prices"><span class="row-price">&#8358;60,000</span><span class="row-price">&#8358;67,000</span><span class="row-price">&#8358;78,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div></div>
+  </div>
+</div>
+
+<!-- RICE -->
+<div class="cat-panel" data-panel="rice">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Rice Dishes</div>
+      <h2>Smokey, <em>flavourful rice.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Available in 2.5, 3 and 5 litre portions. Click any row to order on WhatsApp.</p>
+  </div>
+  <div class="menu-layout">
+    <nav class="menu-sidebar">
+      <span class="sidebar-label">Jump to</span>
+      <a href="#jollof" class="sidebar-link current">Jollof Rice</a>
+      <a href="#fried" class="sidebar-link">Fried Rice</a>
+      <a href="#coconut" class="sidebar-link">Coconut Sauce</a>
+    </nav>
+    <div class="menu-content"><div class="subsection" id="jollof"><div class="subsection-head"><h3 class="subsection-title">Jollof Rice / Smokey</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;60,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;48,000</span><span class="row-price">&#8358;53,000</span><span class="row-price">&#8358;62,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;62,000</span><span class="row-price">&#8358;68,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice%20-%20Goat" target="_blank" class="menu-row"><span class="row-name">Goat</span><span class="row-prices"><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;62,000</span><span class="row-price">&#8358;68,500</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Jollof%20Rice%20-%20Shrimp" target="_blank" class="menu-row"><span class="row-name">Shrimp</span><span class="row-prices"><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;68,000</span><span class="row-price">&#8358;78,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="fried"><div class="subsection-head"><h3 class="subsection-title">Fried Rice / Nigerian Style</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice%20-%20Beef" target="_blank" class="menu-row"><span class="row-name">Beef</span><span class="row-prices"><span class="row-price">&#8358;45,000</span><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice%20-%20Chicken" target="_blank" class="menu-row"><span class="row-name">Chicken</span><span class="row-prices"><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;60,000</span><span class="row-price">&#8358;70,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice%20-%20Turkey" target="_blank" class="menu-row"><span class="row-name">Turkey</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span><span class="row-price">&#8358;75,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice%20-%20Goat%20/%20Asun" target="_blank" class="menu-row"><span class="row-name">Goat / Asun</span><span class="row-prices"><span class="row-price">&#8358;55,000</span><span class="row-price">&#8358;65,000</span><span class="row-price">&#8358;78,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fried%20Rice%20-%20Shrimp" target="_blank" class="menu-row"><span class="row-name">Shrimp</span><span class="row-prices"><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;68,000</span><span class="row-price">&#8358;80,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div><div class="subsection" id="coconut"><div class="subsection-head"><h3 class="subsection-title">Chicken Coconut Sauce with Shrimp</h3><div class="size-headers"><span>2.5 Ltrs</span><span>3 Ltrs</span><span>5 Ltrs</span></div></div><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Chicken%20Coconut%20Sauce%20with%20Shrimp" target="_blank" class="menu-row"><span class="row-name">Chicken Coconut Sauce with Shrimp</span><span class="row-prices"><span class="row-price">&#8358;50,000</span><span class="row-price">&#8358;58,000</span><span class="row-price">&#8358;65,000</span></span><span class="row-order">Order <span class="row-arrow">&#8594;</span></span></a></div></div>
+  </div>
+</div>
+
+
+<!-- DESSERTS & SNACKS -->
+<div class="cat-panel" data-panel="desserts">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Desserts &amp; Snacks</div>
+      <h2>Sweet treats &amp; <em>small bites.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Tap any item to open WhatsApp and order. Prices and sizes are confirmed with you before you pay.</p>
+  </div>
+  <div class="dishes-grid"><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Moist%20Chocolate%20Cake" target="_blank" class="dish-card"><span class="dish-name">Moist Chocolate Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Coffee%20Chocolate%20Cake" target="_blank" class="dish-card"><span class="dish-name">Coffee Chocolate Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Fruit%20Cake" target="_blank" class="dish-card"><span class="dish-name">Fruit Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Almond%20Cottage%20Cheese%20Cake" target="_blank" class="dish-card"><span class="dish-name">Almond Cottage Cheese Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Vanilla%20Cake" target="_blank" class="dish-card"><span class="dish-name">Vanilla Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Red%20Velvet%20Cake" target="_blank" class="dish-card"><span class="dish-name">Red Velvet Cake</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Small%20Chops" target="_blank" class="dish-card"><span class="dish-name">Small Chops</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Meat%20Pie" target="_blank" class="dish-card"><span class="dish-name">Meat Pie</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a><a href="https://wa.me/2348116599943?text=Hi%20Elanda%20Kitchen%2C%20I%27d%20like%20to%20order%3A%20Sausage%20Roll" target="_blank" class="dish-card"><span class="dish-name">Sausage Roll</span><span class="dish-tag">Price on request &middot; tap to order</span><span class="dish-wa"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg></span></a>  </div>
+</div>
+
+<!-- CUSTOMIZE PANEL -->
+<div class="cat-panel" data-panel="customize">
+  <div class="cat-intro">
+    <div class="cat-intro-text">
+      <div class="label">Build Your Order</div>
+      <h2>Can't find it? <em>Customise it.</em></h2>
+    </div>
+    <p class="cat-intro-desc">Tell us exactly what you want and we'll send your order straight to WhatsApp.</p>
+  </div>
+  <div class="customize-body">
+    <div class="customize-form-wrap">
+      <div class="cform-grid">
+        <div class="cform-group">
+          <label class="cform-label" for="c-name">Your Name</label>
+          <input class="cform-input" type="text" id="c-name" placeholder="e.g. Chisom">
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-phone">Phone / WhatsApp</label>
+          <input class="cform-input" type="tel" id="c-phone" placeholder="e.g. 08012345678">
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-dish">Dish / Soup</label>
+          <select class="cform-select" id="c-dish">
+            <option value="">Select a dish</option>
+            <optgroup label="Dishes">
+              <option>Jollof Rice</option><option>Fried Rice</option><option>Local Rice</option>
+              <option>Plantain Porridge</option><option>Yam Porridge</option><option>Jollof Pasta</option>
+              <option>Native Pasta</option>
+              <option>Asun Rice</option>
+              <option>Native Coconut Rice</option>
+            </optgroup>
+            <optgroup label="Soups">
+              <option>Afang / Edikikong</option><option>Egusi Soup</option>
+              <option>Oha / Bitterleaf Soup</option><option>Pepper Soup</option>
+              <option>Nsala (White Soup)</option><option>Okro Soup</option>
+            </optgroup>
+            <optgroup label="Stew &amp; Sauces">
+              <option>Stew</option>
+            </optgroup>
+            <optgroup label="Rice">
+              <option>Jollof Rice / Smokey</option><option>Fried Rice / Nigerian Style</option>
+              <option>Chicken Coconut Sauce with Shrimp</option>
+            </optgroup>
+            <optgroup label="Desserts &amp; Snacks">
+              <option>Moist Chocolate Cake</option>
+              <option>Coffee Chocolate Cake</option>
+              <option>Fruit Cake</option>
+              <option>Almond Cottage Cheese Cake</option>
+              <option>Vanilla Cake</option>
+              <option>Red Velvet Cake</option>
+              <option>Small Chops</option>
+              <option>Meat Pie</option>
+              <option>Sausage Roll</option>
+            </optgroup>
+            <option value="other">Something else / Not sure</option>
+          </select>
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-protein">Protein</label>
+          <select class="cform-select" id="c-protein">
+            <option value="">Select protein</option>
+            <option>Beef</option><option>Chicken</option><option>Turkey</option>
+            <option>Goatmeat</option><option>Assorted</option><option>Catfish</option>
+            <option>Croaker</option><option>Shrimp</option><option>Seafood</option>
+            <option>Goat / Asun</option><option>No preference</option>
+          </select>
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-size">Size</label>
+          <select class="cform-select" id="c-size">
+            <option value="">Select size</option>
+            <option>2.5 Litres</option><option>3 Litres</option><option>5 Litres</option>
+            <option>Not sure — advise me</option>
+            <option>Not applicable (cakes, pastries, small chops)</option>
+          </select>
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-qty">Quantity / Portions</label>
+          <input class="cform-input" type="text" id="c-qty" placeholder="e.g. 2 pots, 50 portions">
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-date">Delivery / Pickup Date</label>
+          <input class="cform-input" type="date" id="c-date">
+        </div>
+        <div class="cform-group">
+          <label class="cform-label" for="c-address">Delivery Area / Address</label>
+          <input class="cform-input" type="text" id="c-address" placeholder="e.g. Lekki Phase 1, Lagos">
+        </div>
+        <div class="cform-group cform-full">
+          <label class="cform-label" for="c-notes">Special Requests</label>
+          <textarea class="cform-textarea" id="c-notes" placeholder="e.g. No pepper, extra protein, allergies, preferred delivery time..."></textarea>
+        </div>
+      </div>
+
+      <!-- Live preview -->
+      <div class="cform-preview-wrap">
+        <div class="cform-preview-label">Order Summary Preview</div>
+        <div class="cform-preview" id="c-preview">Fill in the fields above and your order summary will appear here.</div>
+      </div>
+
+      <a href="#" class="cform-submit" id="c-submit" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Send Order on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="gallery-header">
+    <div class="label gold">Our Food</div>
+    <h2 class="display light">Captured in the <em>kitchen.</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-cell fade-up"><img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=900&q=80" alt="Our Kitchen" loading="lazy" decoding="async"><div class="g-label">Our Kitchen</div></div>
+    <div class="g-cell fade-up"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Plated Nigerian meals" loading="lazy" decoding="async"><div class="g-label">Plated Meals</div></div>
+    <div class="g-cell fade-up"><img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=600&q=80" alt="Catered event spread" loading="lazy" decoding="async"><div class="g-label">Events</div></div>
+    <div class="g-cell fade-up"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80" alt="Fresh ingredients being prepared" loading="lazy" decoding="async"><div class="g-label">Prep</div></div>
+    <div class="g-cell fade-up"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80" alt="Bulk food orders ready for delivery" loading="lazy" decoding="async"><div class="g-label">Bulk Orders</div></div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><a href="index.html" aria-label="Elanda Kitchen home"><img src="images/logo-light.png" alt="Elanda Kitchen" width="160" height="64" style="height:56px;width:auto;display:block;opacity:0.9;margin-bottom:1rem;" loading="lazy"></a></div>
+        <p class="footer-tagline">Bulk meals, event catering, and weekly programs — crafted from scratch for people who expect more.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/elandakitchen" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://facebook.com/elandakitchen" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://wa.me/2348116599943" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Pages</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#bulk">Bulk Meal Production</a></li>
+          <li><a href="services.html#catering">Event Catering</a></li>
+          <li><a href="services.html#weekly">Weekly Meal Programs</a></li>
+          <li><a href="menu.html#customize">Custom Orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+2348116599943">0811 659 9943</a></li>
+          <li><a href="https://wa.me/2348116599943" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a href="mailto:elanderkitchen@gmail.com">elanderkitchen@gmail.com</a></li>
+          <li><span class="footer-static">Lagos, Nigeria</span></li>
+          <li><span class="footer-static">Mon–Fri 7am–6pm · Sat by appointment</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 Elanda Kitchen. All rights reserved.</span>
+      <span class="footer-copy"><a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="terms.html">Terms &amp; Delivery</a> &nbsp;·&nbsp; Licensed Commercial Kitchen</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2348116599943" target="_blank" rel="noopener" class="wa-float" aria-label="Order on WhatsApp">
+  <div class="wa-float-ring"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.428a.75.75 0 00.921.921l5.595-1.484A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75A9.732 9.732 0 016.51 20.1l-.38-.225-3.943 1.045 1.05-3.832-.247-.393A9.737 9.737 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<script src="main.js"></script>
+<script>
+// ── Filter tabs
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.cat-panel').forEach(p => {
+      p.classList.toggle('active', p.dataset.panel === cat);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+// ── Fix sidebar (jump strip) sticky top dynamically
+function fixSidebarTop() {
+  const nav  = document.querySelector('nav');
+  const bar  = document.querySelector('.filter-bar');
+  const note = document.querySelector('.menu-note');
+  if (!nav || !bar || !note) return;
+  const top = nav.offsetHeight + bar.offsetHeight + note.offsetHeight;
+  document.querySelectorAll('.menu-sidebar').forEach(s => s.style.top = top + 'px');
+}
+fixSidebarTop();
+window.addEventListener('resize', fixSidebarTop);
+
+// ── Sidebar jump links — land exactly at top of free space
+document.querySelectorAll('.sidebar-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    // Only the filter-bar and menu-note are sticky (position:sticky top:0)
+    // The nav scrolls away, so only subtract the sticky bars
+    const filterBar = document.querySelector('.filter-bar');
+    const menuNote  = document.querySelector('.menu-note');
+    const offset = (filterBar ? filterBar.offsetHeight : 0)
+                 + (menuNote  ? menuNote.offsetHeight  : 0)
+                 + 16;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+});
+
+// ── Sidebar highlight on scroll
+const sidebarLinks = document.querySelectorAll('.sidebar-link');
+if (sidebarLinks.length) {
+  const sections = [...sidebarLinks].map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(s => { if (s.getBoundingClientRect().top <= 130) current = s; });
+    sidebarLinks.forEach(l => {
+      l.classList.toggle('current', document.querySelector(l.getAttribute('href')) === current);
+    });
+  }, { passive: true });
+}
+
+// ── Open a category from the URL hash (e.g. menu.html#customize)
+(function () {
+  const h = location.hash.replace('#', '');
+  const btn = h && document.querySelector('.filter-btn[data-cat="' + h + '"]');
+  if (btn) btn.click();
+})();
+
+// ── Customize form — live preview + WhatsApp link builder
+const previewEl = document.getElementById('c-preview');
+const submitEl  = document.getElementById('c-submit');
+
+function buildOrderText() {
+  const name    = document.getElementById('c-name').value.trim();
+  const phone   = document.getElementById('c-phone').value.trim();
+  const dish    = document.getElementById('c-dish').value;
+  const protein = document.getElementById('c-protein').value;
+  const size    = document.getElementById('c-size').value;
+  const qty     = document.getElementById('c-qty').value.trim();
+  const date    = document.getElementById('c-date').value;
+  const address = document.getElementById('c-address').value.trim();
+  const notes   = document.getElementById('c-notes').value.trim();
+
+  const lines = [];
+  if (name)    lines.push('Name: ' + name);
+  if (phone)   lines.push('Phone: ' + phone);
+  if (dish)    lines.push('Dish: ' + dish);
+  if (protein) lines.push('Protein: ' + protein);
+  if (size)    lines.push('Size: ' + size);
+  if (qty)     lines.push('Quantity: ' + qty);
+  if (date)    lines.push('Delivery/pickup date: ' + date);
+  if (address) lines.push('Delivery area: ' + address);
+  if (notes)   lines.push('Special requests: ' + notes);
+
+  return lines;
+}
+
+function updatePreview() {
+  const lines = buildOrderText();
+  if (lines.length === 0) {
+    previewEl.textContent = 'Fill in the fields above and your order summary will appear here.';
+    previewEl.className = 'cform-preview empty';
+    submitEl.href = 'https://wa.me/2348116599943';
+    return;
+  }
+  previewEl.textContent = lines.join('\n');
+  previewEl.className = 'cform-preview has-content';
+
+  const msg = 'Hi Elanda Kitchen, I would like to place an order:\n\n' + lines.join('\n');
+  submitEl.href = 'https://wa.me/2348116599943?text=' + encodeURIComponent(msg);
+}
+
+// Attach listeners to all form fields
+['c-name','c-phone','c-dish','c-protein','c-size','c-qty','c-date','c-address','c-notes'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', updatePreview);
+});
+updatePreview();
+</script>
+</body>
+</html>
